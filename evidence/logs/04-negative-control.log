@@ -1,7 +1,7 @@
 # 命令：python scripts/negative_control.py
 # 退出码：0
-# 耗时：5.68 秒
-# 时间：2026-12-04 23:21:27 +0800
+# 耗时：3.61 秒
+# 时间：2026-12-04 23:29:44 +0800
 # Python：3.11.9
 RED AS EXPECTED | drop_section_prevention | 退出码 1 | 失败项 AC1
 RED AS EXPECTED | drop_entry_f15 | 退出码 1 | 失败项 AC1
