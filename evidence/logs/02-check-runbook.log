@@ -1,0 +1,16 @@
+# 命令：python scripts/check_runbook.py
+# 退出码：0
+# 耗时：0.28 秒
+# 时间：2026-12-04 23:21:20 +0800
+# Python：3.11.9
+检查对象：E:\AI接单\Clawhunt-2\delivery\work\2945\clawhunt-2945-runbook-troubleshooting\docs\troubleshooting-runbook.md
+解析到条目：15
+
+PASS AC1 | 15 个条目 × 6 段落齐全，段落顺序固定
+PASS AC2 | 15 条均标注级别与告警名，告警名共 45 个且无重复
+PASS AC3 | 60 个 {写操作} 步骤全部带「需值班负责人角色确认」（共 60 处标注）
+PASS ASSET | 正文引用的 9 个 sql/ 文件全部存在
+PASS AC4 | 45 个告警名可按名检索到条目；抽样 API_5XX_RATE_HIGH -> F01（Markdown/CSV/JSON 三份一致）
+PASS INDEX | 三份索引与手册重新渲染的结果逐字节一致
+
+ALL CHECKS PASSED：AC1 / AC2 / AC3 / AC4 全部通过（15 个条目）

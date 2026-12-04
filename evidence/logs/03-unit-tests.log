@@ -1,0 +1,22 @@
+# 命令：python -m unittest discover -s tests -v
+# 退出码：0
+# 耗时：0.85 秒
+# 时间：2026-12-04 23:21:21 +0800
+# Python：3.11.9
+test_checker_fails_when_confirm_removed (test_runbook.TestChecker.test_checker_fails_when_confirm_removed) ... ok
+test_checker_passes_on_repo_runbook (test_runbook.TestChecker.test_checker_passes_on_repo_runbook) ... ok
+test_csv_matches_rows (test_runbook.TestIndex.test_csv_matches_rows) ... ok
+test_json_round_trip (test_runbook.TestIndex.test_json_round_trip) ... ok
+test_lookup_hits_every_entry (test_runbook.TestIndex.test_lookup_hits_every_entry) ... ok
+test_rows_cover_all_alerts (test_runbook.TestIndex.test_rows_cover_all_alerts) ... ok
+test_alert_uniqueness (test_runbook.TestParser.test_alert_uniqueness) ... ok
+test_entry_count (test_runbook.TestParser.test_entry_count) ... ok
+test_levels_and_alerts (test_runbook.TestParser.test_levels_and_alerts) ... ok
+test_locate_has_no_write (test_runbook.TestParser.test_locate_has_no_write) ... ok
+test_six_sections_each (test_runbook.TestParser.test_six_sections_each) ... ok
+test_write_fences_have_confirm (test_runbook.TestParser.test_write_fences_have_confirm) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.554s
+
+OK

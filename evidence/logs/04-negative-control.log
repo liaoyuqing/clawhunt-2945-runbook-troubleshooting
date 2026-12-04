@@ -1,0 +1,15 @@
+# 命令：python scripts/negative_control.py
+# 退出码：0
+# 耗时：5.68 秒
+# 时间：2026-12-04 23:21:27 +0800
+# Python：3.11.9
+RED AS EXPECTED | drop_section_prevention | 退出码 1 | 失败项 AC1
+RED AS EXPECTED | drop_entry_f15 | 退出码 1 | 失败项 AC1
+RED AS EXPECTED | drop_level_f03 | 退出码 1 | 失败项 AC2
+RED AS EXPECTED | duplicate_alert_f11 | 退出码 1 | 失败项 AC2
+RED AS EXPECTED | drop_confirm_f08 | 退出码 1 | 失败项 AC3
+RED AS EXPECTED | write_in_locate_f13 | 退出码 1 | 失败项 AC3
+RED AS EXPECTED | stale_index | 退出码 1 | 失败项 AC4
+
+反向对照用例：7 个，按预期变红 7 个
+全部用例均按预期变红，说明校验脚本不是摆设。

@@ -1,0 +1,9 @@
+# 命令：python scripts/build_index.py
+# 退出码：0
+# 耗时：0.23 秒
+# 时间：2026-12-04 23:21:20 +0800
+# Python：3.11.9
+已生成 docs/index-by-alert.md（3462 字符）
+已生成 docs/index-by-alert.csv（2150 字符）
+已生成 data/index.json（11243 字符）
+合计 15 个条目 / 45 个告警名

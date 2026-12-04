@@ -1,0 +1,535 @@
+{
+  "source": "docs/troubleshooting-runbook.md",
+  "generator": "scripts/build_index.py",
+  "entry_count": 15,
+  "alert_count": 45,
+  "entries": [
+    {
+      "entry_id": "F01",
+      "title": "接口大量 502 / 504",
+      "level": "P1",
+      "primary_alert": "API_5XX_RATE_HIGH",
+      "aliases": [
+        "API_GATEWAY_5XX",
+        "UPSTREAM_TIMEOUT"
+      ],
+      "line": 23
+    },
+    {
+      "entry_id": "F02",
+      "title": "数据库连接池耗尽",
+      "level": "P1",
+      "primary_alert": "DB_POOL_SATURATED",
+      "aliases": [
+        "DB_CONN_EXHAUSTED",
+        "PG_CONNECTIONS_HIGH"
+      ],
+      "line": 146
+    },
+    {
+      "entry_id": "F03",
+      "title": "慢查询拖垮数据库",
+      "level": "P1",
+      "primary_alert": "DB_SLOW_QUERY",
+      "aliases": [
+        "DB_SLOW_QUERY_P95",
+        "PG_ACTIVE_SESSIONS_HIGH"
+      ],
+      "line": 263
+    },
+    {
+      "entry_id": "F04",
+      "title": "pgvector 向量检索变慢",
+      "level": "P2",
+      "primary_alert": "VECTOR_SEARCH_LATENCY_HIGH",
+      "aliases": [
+        "PGVECTOR_SLOW",
+        "KB_RETRIEVAL_SLOW"
+      ],
+      "line": 382
+    },
+    {
+      "entry_id": "F05",
+      "title": "Redis 内存打满导致缓存写入失败",
+      "level": "P1",
+      "primary_alert": "REDIS_MEMORY_HIGH",
+      "aliases": [
+        "CACHE_WRITE_FAILED",
+        "REDIS_MAXMEMORY_REACHED"
+      ],
+      "line": 502
+    },
+    {
+      "entry_id": "F06",
+      "title": "异步任务队列积压",
+      "level": "P2",
+      "primary_alert": "QUEUE_BACKLOG_HIGH",
+      "aliases": [
+        "ASYNC_QUEUE_DELAY",
+        "WORKER_LAG_HIGH"
+      ],
+      "line": 619
+    },
+    {
+      "entry_id": "F07",
+      "title": "定时任务未执行或重复执行",
+      "level": "P2",
+      "primary_alert": "CRON_MISSED_OR_DUPLICATED",
+      "aliases": [
+        "SCHEDULER_SKIPPED",
+        "CRON_DUPLICATE_RUN"
+      ],
+      "line": 736
+    },
+    {
+      "entry_id": "F08",
+      "title": "对象存储上传失败",
+      "level": "P2",
+      "primary_alert": "OSS_UPLOAD_FAILED",
+      "aliases": [
+        "STORAGE_PUT_ERROR",
+        "FILE_UPLOAD_5XX"
+      ],
+      "line": 854
+    },
+    {
+      "entry_id": "F09",
+      "title": "HTTPS 证书过期",
+      "level": "P1",
+      "primary_alert": "TLS_CERT_EXPIRING",
+      "aliases": [
+        "CERT_EXPIRED",
+        "HTTPS_HANDSHAKE_FAILED"
+      ],
+      "line": 975
+    },
+    {
+      "entry_id": "F10",
+      "title": "小程序登录失败（登录凭证换取会话失败）",
+      "level": "P1",
+      "primary_alert": "WX_LOGIN_FAILED",
+      "aliases": [
+        "WX_CODE2SESSION_ERROR",
+        "MINIAPP_LOGIN_ERROR"
+      ],
+      "line": 1099
+    },
+    {
+      "entry_id": "F11",
+      "title": "订阅消息发送失败",
+      "level": "P2",
+      "primary_alert": "WX_SUBSCRIBE_SEND_FAILED",
+      "aliases": [
+        "SUBSCRIBE_MSG_ERROR",
+        "TEMPLATE_MSG_FAILED"
+      ],
+      "line": 1218
+    },
+    {
+      "entry_id": "F12",
+      "title": "AI 工具调用超时或模型服务不可用",
+      "level": "P2",
+      "primary_alert": "AI_ASSIST_DEGRADED",
+      "aliases": [
+        "LLM_TIMEOUT",
+        "MODEL_SERVICE_UNAVAILABLE"
+      ],
+      "line": 1338
+    },
+    {
+      "entry_id": "F13",
+      "title": "工作台前端白屏（静态资源版本不一致）",
+      "level": "P2",
+      "primary_alert": "WEB_ASSET_VERSION_MISMATCH",
+      "aliases": [
+        "FRONTEND_WHITE_SCREEN",
+        "CHUNK_LOAD_ERROR"
+      ],
+      "line": 1460
+    },
+    {
+      "entry_id": "F14",
+      "title": "时区导致的统计偏差",
+      "level": "P2",
+      "primary_alert": "STATS_TIMEZONE_DRIFT",
+      "aliases": [
+        "REPORT_DATE_OFFSET",
+        "CRON_TIMEZONE_MISMATCH"
+      ],
+      "line": 1584
+    },
+    {
+      "entry_id": "F15",
+      "title": "磁盘被日志写满",
+      "level": "P1",
+      "primary_alert": "DISK_USAGE_HIGH",
+      "aliases": [
+        "DISK_FULL",
+        "LOG_VOLUME_FULL"
+      ],
+      "line": 1704
+    }
+  ],
+  "alerts": [
+    {
+      "alert": "API_5XX_RATE_HIGH",
+      "role": "主告警名",
+      "entry_id": "F01",
+      "title": "接口大量 502 / 504",
+      "level": "P1",
+      "line": 23
+    },
+    {
+      "alert": "API_GATEWAY_5XX",
+      "role": "别名",
+      "entry_id": "F01",
+      "title": "接口大量 502 / 504",
+      "level": "P1",
+      "line": 23
+    },
+    {
+      "alert": "UPSTREAM_TIMEOUT",
+      "role": "别名",
+      "entry_id": "F01",
+      "title": "接口大量 502 / 504",
+      "level": "P1",
+      "line": 23
+    },
+    {
+      "alert": "DB_POOL_SATURATED",
+      "role": "主告警名",
+      "entry_id": "F02",
+      "title": "数据库连接池耗尽",
+      "level": "P1",
+      "line": 146
+    },
+    {
+      "alert": "DB_CONN_EXHAUSTED",
+      "role": "别名",
+      "entry_id": "F02",
+      "title": "数据库连接池耗尽",
+      "level": "P1",
+      "line": 146
+    },
+    {
+      "alert": "PG_CONNECTIONS_HIGH",
+      "role": "别名",
+      "entry_id": "F02",
+      "title": "数据库连接池耗尽",
+      "level": "P1",
+      "line": 146
+    },
+    {
+      "alert": "DB_SLOW_QUERY",
+      "role": "主告警名",
+      "entry_id": "F03",
+      "title": "慢查询拖垮数据库",
+      "level": "P1",
+      "line": 263
+    },
+    {
+      "alert": "DB_SLOW_QUERY_P95",
+      "role": "别名",
+      "entry_id": "F03",
+      "title": "慢查询拖垮数据库",
+      "level": "P1",
+      "line": 263
+    },
+    {
+      "alert": "PG_ACTIVE_SESSIONS_HIGH",
+      "role": "别名",
+      "entry_id": "F03",
+      "title": "慢查询拖垮数据库",
+      "level": "P1",
+      "line": 263
+    },
+    {
+      "alert": "VECTOR_SEARCH_LATENCY_HIGH",
+      "role": "主告警名",
+      "entry_id": "F04",
+      "title": "pgvector 向量检索变慢",
+      "level": "P2",
+      "line": 382
+    },
+    {
+      "alert": "KB_RETRIEVAL_SLOW",
+      "role": "别名",
+      "entry_id": "F04",
+      "title": "pgvector 向量检索变慢",
+      "level": "P2",
+      "line": 382
+    },
+    {
+      "alert": "PGVECTOR_SLOW",
+      "role": "别名",
+      "entry_id": "F04",
+      "title": "pgvector 向量检索变慢",
+      "level": "P2",
+      "line": 382
+    },
+    {
+      "alert": "REDIS_MEMORY_HIGH",
+      "role": "主告警名",
+      "entry_id": "F05",
+      "title": "Redis 内存打满导致缓存写入失败",
+      "level": "P1",
+      "line": 502
+    },
+    {
+      "alert": "CACHE_WRITE_FAILED",
+      "role": "别名",
+      "entry_id": "F05",
+      "title": "Redis 内存打满导致缓存写入失败",
+      "level": "P1",
+      "line": 502
+    },
+    {
+      "alert": "REDIS_MAXMEMORY_REACHED",
+      "role": "别名",
+      "entry_id": "F05",
+      "title": "Redis 内存打满导致缓存写入失败",
+      "level": "P1",
+      "line": 502
+    },
+    {
+      "alert": "QUEUE_BACKLOG_HIGH",
+      "role": "主告警名",
+      "entry_id": "F06",
+      "title": "异步任务队列积压",
+      "level": "P2",
+      "line": 619
+    },
+    {
+      "alert": "ASYNC_QUEUE_DELAY",
+      "role": "别名",
+      "entry_id": "F06",
+      "title": "异步任务队列积压",
+      "level": "P2",
+      "line": 619
+    },
+    {
+      "alert": "WORKER_LAG_HIGH",
+      "role": "别名",
+      "entry_id": "F06",
+      "title": "异步任务队列积压",
+      "level": "P2",
+      "line": 619
+    },
+    {
+      "alert": "CRON_MISSED_OR_DUPLICATED",
+      "role": "主告警名",
+      "entry_id": "F07",
+      "title": "定时任务未执行或重复执行",
+      "level": "P2",
+      "line": 736
+    },
+    {
+      "alert": "CRON_DUPLICATE_RUN",
+      "role": "别名",
+      "entry_id": "F07",
+      "title": "定时任务未执行或重复执行",
+      "level": "P2",
+      "line": 736
+    },
+    {
+      "alert": "SCHEDULER_SKIPPED",
+      "role": "别名",
+      "entry_id": "F07",
+      "title": "定时任务未执行或重复执行",
+      "level": "P2",
+      "line": 736
+    },
+    {
+      "alert": "OSS_UPLOAD_FAILED",
+      "role": "主告警名",
+      "entry_id": "F08",
+      "title": "对象存储上传失败",
+      "level": "P2",
+      "line": 854
+    },
+    {
+      "alert": "FILE_UPLOAD_5XX",
+      "role": "别名",
+      "entry_id": "F08",
+      "title": "对象存储上传失败",
+      "level": "P2",
+      "line": 854
+    },
+    {
+      "alert": "STORAGE_PUT_ERROR",
+      "role": "别名",
+      "entry_id": "F08",
+      "title": "对象存储上传失败",
+      "level": "P2",
+      "line": 854
+    },
+    {
+      "alert": "TLS_CERT_EXPIRING",
+      "role": "主告警名",
+      "entry_id": "F09",
+      "title": "HTTPS 证书过期",
+      "level": "P1",
+      "line": 975
+    },
+    {
+      "alert": "CERT_EXPIRED",
+      "role": "别名",
+      "entry_id": "F09",
+      "title": "HTTPS 证书过期",
+      "level": "P1",
+      "line": 975
+    },
+    {
+      "alert": "HTTPS_HANDSHAKE_FAILED",
+      "role": "别名",
+      "entry_id": "F09",
+      "title": "HTTPS 证书过期",
+      "level": "P1",
+      "line": 975
+    },
+    {
+      "alert": "WX_LOGIN_FAILED",
+      "role": "主告警名",
+      "entry_id": "F10",
+      "title": "小程序登录失败（登录凭证换取会话失败）",
+      "level": "P1",
+      "line": 1099
+    },
+    {
+      "alert": "MINIAPP_LOGIN_ERROR",
+      "role": "别名",
+      "entry_id": "F10",
+      "title": "小程序登录失败（登录凭证换取会话失败）",
+      "level": "P1",
+      "line": 1099
+    },
+    {
+      "alert": "WX_CODE2SESSION_ERROR",
+      "role": "别名",
+      "entry_id": "F10",
+      "title": "小程序登录失败（登录凭证换取会话失败）",
+      "level": "P1",
+      "line": 1099
+    },
+    {
+      "alert": "WX_SUBSCRIBE_SEND_FAILED",
+      "role": "主告警名",
+      "entry_id": "F11",
+      "title": "订阅消息发送失败",
+      "level": "P2",
+      "line": 1218
+    },
+    {
+      "alert": "SUBSCRIBE_MSG_ERROR",
+      "role": "别名",
+      "entry_id": "F11",
+      "title": "订阅消息发送失败",
+      "level": "P2",
+      "line": 1218
+    },
+    {
+      "alert": "TEMPLATE_MSG_FAILED",
+      "role": "别名",
+      "entry_id": "F11",
+      "title": "订阅消息发送失败",
+      "level": "P2",
+      "line": 1218
+    },
+    {
+      "alert": "AI_ASSIST_DEGRADED",
+      "role": "主告警名",
+      "entry_id": "F12",
+      "title": "AI 工具调用超时或模型服务不可用",
+      "level": "P2",
+      "line": 1338
+    },
+    {
+      "alert": "LLM_TIMEOUT",
+      "role": "别名",
+      "entry_id": "F12",
+      "title": "AI 工具调用超时或模型服务不可用",
+      "level": "P2",
+      "line": 1338
+    },
+    {
+      "alert": "MODEL_SERVICE_UNAVAILABLE",
+      "role": "别名",
+      "entry_id": "F12",
+      "title": "AI 工具调用超时或模型服务不可用",
+      "level": "P2",
+      "line": 1338
+    },
+    {
+      "alert": "WEB_ASSET_VERSION_MISMATCH",
+      "role": "主告警名",
+      "entry_id": "F13",
+      "title": "工作台前端白屏（静态资源版本不一致）",
+      "level": "P2",
+      "line": 1460
+    },
+    {
+      "alert": "CHUNK_LOAD_ERROR",
+      "role": "别名",
+      "entry_id": "F13",
+      "title": "工作台前端白屏（静态资源版本不一致）",
+      "level": "P2",
+      "line": 1460
+    },
+    {
+      "alert": "FRONTEND_WHITE_SCREEN",
+      "role": "别名",
+      "entry_id": "F13",
+      "title": "工作台前端白屏（静态资源版本不一致）",
+      "level": "P2",
+      "line": 1460
+    },
+    {
+      "alert": "STATS_TIMEZONE_DRIFT",
+      "role": "主告警名",
+      "entry_id": "F14",
+      "title": "时区导致的统计偏差",
+      "level": "P2",
+      "line": 1584
+    },
+    {
+      "alert": "CRON_TIMEZONE_MISMATCH",
+      "role": "别名",
+      "entry_id": "F14",
+      "title": "时区导致的统计偏差",
+      "level": "P2",
+      "line": 1584
+    },
+    {
+      "alert": "REPORT_DATE_OFFSET",
+      "role": "别名",
+      "entry_id": "F14",
+      "title": "时区导致的统计偏差",
+      "level": "P2",
+      "line": 1584
+    },
+    {
+      "alert": "DISK_USAGE_HIGH",
+      "role": "主告警名",
+      "entry_id": "F15",
+      "title": "磁盘被日志写满",
+      "level": "P1",
+      "line": 1704
+    },
+    {
+      "alert": "DISK_FULL",
+      "role": "别名",
+      "entry_id": "F15",
+      "title": "磁盘被日志写满",
+      "level": "P1",
+      "line": 1704
+    },
+    {
+      "alert": "LOG_VOLUME_FULL",
+      "role": "别名",
+      "entry_id": "F15",
+      "title": "磁盘被日志写满",
+      "level": "P1",
+      "line": 1704
+    }
+  ]
+}
