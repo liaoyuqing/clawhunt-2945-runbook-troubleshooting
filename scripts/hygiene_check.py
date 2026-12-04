@@ -31,7 +31,7 @@ RULES = [
     ("认证头", re.compile(r"Authori" + r"zation\s*:\s*Bear" + r"er", re.IGNORECASE)),
     ("本机回环地址", re.compile(r"\b(127\.0\.0\.1|local" + r"host|0\.0\.0\.0)\b")),
     ("内网或裸 IP", re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")),
-    ("Windows 绝对路径", re.compile(r"[A-Za-z]:\\\\")),
+    ("Windows 绝对路径", re.compile("[A-Za-z]:" + re.escape(chr(92)))),
     ("四十位提交号", re.compile(r"\b[0-9a-f]{40}\b")),
     ("待办占位词", re.compile(r"\b(TODO|FIXME|XXX|place" + r"holder)\b|待补充|此处填写")),
 ]

@@ -236,7 +236,11 @@ def main(argv=None):
     CSV_INDEX = ROOT / "docs" / "index-by-alert.csv"
     JSON_INDEX = ROOT / "data" / "index.json"
 
-    print("检查对象：" + str(RUNBOOK))
+    try:
+        shown = RUNBOOK.relative_to(ROOT).as_posix()
+    except ValueError:
+        shown = RUNBOOK.name
+    print("检查对象：" + shown)
     entries = lib.parse_runbook(RUNBOOK)
     print("解析到条目：" + str(len(entries)))
     print("")
